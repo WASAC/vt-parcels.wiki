@@ -14,6 +14,7 @@ Use QGIS to transform CRS to 4326.
 Shapefiles can be created under wgs84 folder.
 
 ## import Shapefiles
+Use QGIS to import Shapefiles, or import by `shp2pgsql` command
 ```
 cd PARCELS_21_07_2020/wgs84
 shp2pgsql -I -s 4326 eastern_province.shp eastern_province.shp | psql -h localhost -p 25432 -U docker -d rw_parcels
