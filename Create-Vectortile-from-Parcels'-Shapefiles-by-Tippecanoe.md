@@ -53,7 +53,7 @@ tippecanoe -rg -z 15 -Z 15 -o parcels_western.mbtiles ./geojson/western_province
 ```
 
 ```
-tippecanoe -o parcels_kigali.mbtiles \
+tippecanoe -f -o parcels_kigali.mbtiles \
 --coalesce-smallest-as-needed \
 --coalesce-densest-as-needed \
 --coalesce-fraction-as-needed \
@@ -63,5 +63,6 @@ tippecanoe -o parcels_kigali.mbtiles \
 --minimum-zoom=15 \
 --maximum-zoom=15 \
 --calculate-feature-density \
+--drop-smallest-as-needed \
 ./geojson/kigali_city_province.geojson
 ```
