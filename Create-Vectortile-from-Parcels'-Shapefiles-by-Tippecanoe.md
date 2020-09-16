@@ -45,9 +45,9 @@ tippecanoe -z 15 -Z 15 -o parcels.mbtiles -l parcels --coalesce-densest-as-neede
 ## Create mbtiles separately for each province
 
 ```
-tippecanoe -rg -z 15 -Z 15 -o parcels_eastern.mbtiles ./geojson/eastern_province.geojson
-tippecanoe -rg -z 15 -Z 15 -o parcels_kigali.mbtiles ./geojson/kigali_city_province.geojson
-tippecanoe -rg -z 15 -Z 15 -o parcels_northern.mbtiles ./geojson/northern_province.geojson
-tippecanoe -rg -z 15 -Z 15 -o parcels_southern.mbtiles ./geojson/southern_province.geojson
-tippecanoe -rg -z 15 -Z 15 -o parcels_western.mbtiles ./geojson/western_province.geojson
+tippecanoe -z 15 -Z 15 -o parcels_eastern.mbtiles ./geojson/eastern_province.geojson
+tippecanoe -z 15 -Z 15 -o parcels_kigali.mbtiles ./geojson/kigali_city_province.geojson
+tippecanoe -z 15 -Z 15 -o parcels_northern.mbtiles ./geojson/northern_province.geojson
+tippecanoe -z 15 -Z 15 -o parcels_southern.mbtiles ./geojson/southern_province.geojson
+tippecanoe -z 15 -Z 15 -o parcels_western.mbtiles ./geojson/western_province.geojson
 ```
