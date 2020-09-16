@@ -51,3 +51,17 @@ tippecanoe -rg -z 15 -Z 15 -o parcels_northern.mbtiles ./geojson/northern_provin
 tippecanoe -rg -z 15 -Z 15 -o parcels_southern.mbtiles ./geojson/southern_province.geojson
 tippecanoe -rg -z 15 -Z 15 -o parcels_western.mbtiles ./geojson/western_province.geojson
 ```
+
+```
+tippecanoe -o parcels_kigali.mbtiles \
+--coalesce-smallest-as-needed \
+--coalesce-densest-as-needed \
+--coalesce-fraction-as-needed \
+--simplify-only-low-zooms \
+--no-feature-limit \
+--no-tile-size-limit \
+--minimum-zoom=15 \
+--maximum-zoom=15 \
+--calculate-feature-density \
+./geojson/kigali_city_province.geojson
+```
