@@ -23,3 +23,21 @@ shp2pgsql -I -s 4326 northern_province.shp northern_province | psql -h localhost
 shp2pgsql -I -s 4326 southern_province.shp southern_province | psql -h localhost -p 25432 -U docker -d rw_parcels
 shp2pgsql -I -s 4326 western_province.shp western_province | psql -h localhost -p 25432 -U docker -d rw_parcels
 ```
+
+## Convert Shapefiles to GeoJSON by ogr2ogr
+
+```
+cd PARCELS_21_07_2020_wgs84
+mkdir geojson
+ogr2ogr -f GeoJSON ./geojson/eastern_province.geojson ./shp/eastern_province.shp
+ogr2ogr -f GeoJSON ./geojson/kigali_city_province.geojson ./shp/kigali_city_province.shp
+ogr2ogr -f GeoJSON ./geojson/northern_province.geojson ./shp/northern_province.shp
+ogr2ogr -f GeoJSON ./geojson/southern_province.geojson ./shp/southern_province.shp
+ogr2ogr -f GeoJSON ./geojson/western_province.geojson ./shp/western_province.shp
+```
+
+## Merge GeoJSON files into a combined mbtiles by using tippecanoe
+
+```
+tippecanoe -z 15 -Z 15 -o parcels.mbtiles -l parcels --coalesce-densest-as-needed --extend-zooms-if-still-dropping ./geojson/eastern_province.geojson ./geojson/kigali_city_province.geojson ./geojson/northern_province.geojson ./geojson/southern_province.geojson ./geojson/western_province.geojson
+```
