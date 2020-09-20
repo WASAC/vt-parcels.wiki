@@ -24,6 +24,15 @@ shp2pgsql -I -s 4326 southern_province.shp southern_province | psql -h localhost
 shp2pgsql -I -s 4326 western_province.shp western_province | psql -h localhost -p 25432 -U docker -d rw_parcels
 ```
 
+create spatial index
+```
+CREATE INDEX idx_eastern_province_geometry ON public.eastern_province USING gist(geom);
+CREATE INDEX idx_kigali_city_province_geometry ON public.kigali_city_province USING gist(geom);
+CREATE INDEX idx_northern_province_geometry ON public.northern_province USING gist(geom);
+CREATE INDEX idx_southern_province_geometry ON public.southern_province USING gist(geom);
+CREATE INDEX idx_western_province_geometry ON public.western_province USING gist(geom);
+```
+
 ## Convert Shapefiles to GeoJSON by ogr2ogr
 
 ```
